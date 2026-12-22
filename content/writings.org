@@ -3,5 +3,3 @@
 #+OPTIONS: toc:nil
 
 This is the home for some of my explorations and less formal writings.
-
-- [[./blog/hello-world.org][First Note]]

@@ -1,91 +1,40 @@
-#+OPTIONS: toc:nil title:nil
 #+TITLE: Edward Sun
-
-#+BEGIN_EXPORT html
-<header class="site-header">
-  <div class="site-title">Edward Sun</div>
-  <nav class="site-nav">
-    <a href="./writings.html">Writings</a>
-    <a href="./papers.html">Papers</a>
-    <a href="./contact.html">Contact</a>
-  </nav>
-</header>
-#+END_EXPORT
+#+DESCRIPTION: Edward Sun is a computer science student at UCLA working on the safety, robustness, and interpretability of foundation models, and on robotics.
+#+OPTIONS: toc:nil title:nil
 
 #+BEGIN_EXPORT html
 <section class="hero">
   <div class="hero-side">
-    <img src="./assets/me.jpeg" alt="Portrait" />
+    <img src="/assets/me.jpeg" alt="Portrait of Edward Sun" width="800" height="800" />
     <div class="hero-links">
       <a href="mailto:edwardsun12895@g.ucla.edu">Email</a>
-      <span>/</span>
       <a href="https://scholar.google.com/citations?user=W9g-njEAAAAJ&amp;hl=en">Scholar</a>
-      <span>/</span>
       <a href="https://github.com/edwardosunny">GitHub</a>
     </div>
   </div>
   <div class="hero-body">
-    <p class="intro">I am a fourth-year computer science student at UCLA. Most recently, I was a Safety Research Fellow at <a href="https://www.anthropic.com/research">A\</a>, where I worked on robotics alignment and safety.</p>
+    <p>I am a fourth-year computer science student at UCLA. Most recently, I was a Safety Research Fellow at <a href="https://www.anthropic.com/research">A\</a>, where I worked on robotics alignment and safety.</p>
 
-    <p class="intro">I am interested in the <b>safety, robustness, and interpretability</b> of foundation models, and in <b>robotics</b>, particularly making embodied systems more capable, reliable, and safe in real-world deployment.</p>
+    <p>I am interested in the <b>safety, robustness, and interpretability</b> of foundation models, and in <b>robotics</b>, particularly making embodied systems more capable, reliable, and safe in real-world deployment.</p>
 
-    <p class="intro">At UCLA, I am advised by <a href="https://web.cs.ucla.edu/~weiwang/">Professor Wei Wang</a> and <a href="https://yuchencui.cc/">Professor Yuchen Cui</a>. I work with Professor Wang and <a href="https://yijia-xiao.com/">Yijia Xiao</a> on AI for science and finance, and with Professor Cui on robot learning. I also work with <a href="https://yidouweng.github.io/">Gwen Yidou-Weng</a> and <a href="https://web.cs.ucla.edu/~guyvdb/">Professor Guy Van den Broeck</a> on probabilistic inference and constrained decoding. Outside UCLA, I collaborate with <a href="https://yuchenlwu.github.io/">Yuchen Wu</a> and <a href="https://faculty.washington.edu/aylin/">Professor Aylin Caliskan</a> (University of Washington) and <a href="https://jd92.wang/">Professor Jindong Wang</a> (William &amp; Mary) on personalized safety.</p>
+    <p>At UCLA, I am advised by <a href="https://web.cs.ucla.edu/~weiwang/">Professor Wei Wang</a> and <a href="https://yuchencui.cc/">Professor Yuchen Cui</a>. I work with Professor Wang and <a href="https://yijia-xiao.com/">Yijia Xiao</a> on AI for science and finance, and with Professor Cui on robot learning. I also work with <a href="https://yidouweng.github.io/">Gwen Yidou-Weng</a> and <a href="https://web.cs.ucla.edu/~guyvdb/">Professor Guy Van den Broeck</a> on probabilistic inference and constrained decoding. Outside UCLA, I collaborate with <a href="https://yuchenlwu.github.io/">Yuchen Wu</a> and <a href="https://faculty.washington.edu/aylin/">Professor Aylin Caliskan</a> (University of Washington) and <a href="https://jd92.wang/">Professor Jindong Wang</a> (William &amp; Mary) on personalized safety.</p>
 
-    <p class="intro">Previously, I was a <a href="https://sparai.org/">SPAR research fellow</a> working on interpretable language model updates with <a href="https://aaronmueller.github.io/">Professor Aaron Mueller</a>. Before that, I worked on <b>multimodal LLMs, reasoning, and agentic systems</b>, and co-founded the open-source research community <a href="https://github.com/TauricResearch">Tauric Research</a> with <a href="https://yijia-xiao.com/">Yijia Xiao</a>.</p>
+    <p>Previously, I was a <a href="https://sparai.org/">SPAR research fellow</a> working on interpretable language model updates with <a href="https://aaronmueller.github.io/">Professor Aaron Mueller</a>. Before that, I worked on <b>multimodal LLMs, reasoning, and agentic systems</b>, and co-founded the open-source research community <a href="https://github.com/TauricResearch">Tauric Research</a> with <a href="https://yijia-xiao.com/">Yijia Xiao</a>.</p>
 
-    <p class="intro">I was named a <a href="https://www.cs.ucla.edu/sophomore-cs-student-earns-2025-goldwater-scholarship/">Goldwater Scholar</a> in 2025.</p>
+    <p>I was named a <a href="https://www.cs.ucla.edu/sophomore-cs-student-earns-2025-goldwater-scholarship/">Goldwater Scholar</a> and a <a href="https://www.heidelberg-laureate-forum.org/">Heidelberg Laureate Scholar</a> in 2025.</p>
   </div>
 </section>
 #+END_EXPORT
 
-
 * Highlights
+
+#+INCLUDE: "./papers.org::roboharm"
+#+INCLUDE: "./papers.org::visual-dominance"
+#+INCLUDE: "./papers.org::meta-ctrl"
+#+INCLUDE: "./papers.org::visible-touch"
+#+INCLUDE: "./papers.org::personalized-safety"
+#+INCLUDE: "./papers.org::tradingagents"
+
 #+BEGIN_EXPORT html
-<div class="paper-list">
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://arxiv.org/abs/2609.04281">When Seeing Overrides Knowing: Visual Dominance and Deferral-Based Method for Personalized Safety in VLMs</a></h3>
-      <p class="paper-authors"><strong>Edward Sun*</strong>, Yuchen Wu*, Zixian Ma, Eric Hanchen Jiang, Yijia Xiao, Xiaoyuan Yi, Ranjay Krishna, Wei Wang, Jindong Wang, Aylin Caliskan</p>
-      <p class="paper-meta">COLM 2026</p>
-      <p class="paper-blurb">Studies personalized safety in vision-language models, where a generally reasonable response may be unsafe for a specific user whose medical, emotional, or situational context is hidden. Introduces MPS-Bench, a benchmark of 5,181 scenarios from 584 real-world images across 12 high-risk domains, and finds frontier VLMs almost always answer directly (86–99%) instead of seeking missing context. Identifies visual dominance—visual affect enters the text stream in early layers and suppresses textual risk signals during fusion—and proposes PRISM, a lightweight input monitor using bidirectional cross-modal modulation to predict when a query requires deferral, achieving 0.978 AUC and dominating the safety-utility Pareto frontier.</p>
-    </div>
-  </article>
-
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://arxiv.org/abs/2608.22149">Meta-Ctrl: Guaranteed Plan Generation by Decoupling Syntactic and Semantic Constraints</a></h3>
-      <p class="paper-authors">Gwen Yidou-Weng*, <strong>Edward Sun*</strong>, Tianyi Ma, Metin Alp Dogan, Benjie Wang, Allen Peng, Guy Van den Broeck, Yuchen Cui</p>
-      <p class="paper-meta">CoRL 2026 <span class="badge">Spotlight</span></p>
-      <p class="paper-blurb">A constrained-decoding framework that guarantees LLM-generated robot plans satisfy syntactic and semantic constraints while preserving the base LM's plan quality. Meta-Ctrl introduces meta-tokens—a compact vocabulary of grounded actions—enforcing syntax at the token level and semantics (preconditions, goals, ordering) at the action level, an exact factorization that cuts constrained-decoding memory from over 107 TB to under 2 GB. Lifts small open-weight LMs above frontier models like GPT-4o and o1-preview on embodied planning benchmarks, and is demonstrated on a real tabletop robot. <a href="https://metactrlg.github.io/">Project page</a></p>
-    </div>
-  </article>
-
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://arxiv.org/abs/2609.14156">Visible Touch: Rendering Contact for Visuomotor Policies</a></h3>
-      <p class="paper-authors">Metin Alp Dogan*, <strong>Edward Sun*</strong>, Feng Xu*, Daniel Wu, Allen Peng, Dennis Hong, Yuchen Cui</p>
-      <p class="paper-meta">CoRL 2026 <span class="badge">Spotlight</span></p>
-      <p class="paper-blurb">Integrates contact information into visuomotor policies without specialized tactile encoders or architectural changes. The key insight is that the bottleneck is not the contact signal itself but how it is delivered: rendering contact into the same spatial frame the policy already attends to makes it directly usable by any image-conditioned policy, including pretrained VLAs. Paired with an open-source, low-cost magnetic contact sensor fabricated from off-the-shelf parts via a parametric CAD-to-mold pipeline. On LIBERO, Visible Touch improves BC-Transformer success by 15.7 points and miniVLA by 25 points on average; fine-tuning π<sub>0.5</sub> on four real-world contact-rich tasks gains 30 points. <a href="https://visibletouch.github.io/">Project page</a></p>
-    </div>
-  </article>
-
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://arxiv.org/abs/2505.18882">Personalized Safety in LLMs: A Benchmark and A Planning-Based Agent Approach</a></h3>
-      <p class="paper-authors">Yuchen Wu, <strong>Edward Sun</strong>, Kaijie Zhu, Jianxun Lian, Jose Hernandez-Orallo, Aylin Caliskan, Jindong Wang</p>
-      <p class="paper-meta">NeurIPS 2025</p>
-      <p class="paper-blurb">Introduced the need to study personalized safety in LLMs. Argued that alignment should not be purely global, but tailored to a user's background since risk profiles vary across users. Showed where current models fall short, and introduced an inference-time mitigation approach using LLM-guided Monte Carlo Tree Search.</p>
-    </div>
-  </article>
-
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://arxiv.org/abs/2412.20138">TradingAgents: Multi-Agents LLM Financial Trading Framework</a></h3>
-      <p class="paper-authors">Yijia Xiao, <strong>Edward Sun</strong>, Di Luo, Wei Wang</p>
-      <p class="paper-meta">MARW@AAAI 2025 <span class="badge">Oral</span></p>
-      <p class="paper-blurb">A multi-agent LLM framework for financial trading, with agents crawling technical, news, sentiment, and more to make a trading decision. <a href="https://github.com/TauricResearch/TradingAgents">GitHub (100k stars)</a></p>
-    </div>
-  </article>
-
-</div>
+<p class="more"><a href="/papers.html">All papers</a></p>
 #+END_EXPORT

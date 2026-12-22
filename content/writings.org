@@ -1,19 +1,7 @@
-#+OPTIONS: toc:nil title:nil
-#+TITLE: Edward Sun
+#+TITLE: Writings
+#+DESCRIPTION: Essays and notes by Edward Sun.
+#+OPTIONS: toc:nil
 
-#+BEGIN_EXPORT html
-<header class="site-header">
-  <div class="site-title">Writings</div>
-  <nav class="site-nav">
-    <a href="./index.html">Home</a>
-    <a href="./papers.html">Papers</a>
-    <a href="./contact.html">Contact</a>
-  </nav>
-</header>
-#+END_EXPORT
-
-* Essays and Notes
 This is the home for some of my explorations and less formal writings.
 
-** Posts
 - [[./blog/hello-world.org][First Note]]

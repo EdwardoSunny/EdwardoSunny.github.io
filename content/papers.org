@@ -1,234 +1,291 @@
-#+OPTIONS: toc:nil title:nil
-#+TITLE: Edward Sun
+#+TITLE: Papers
+#+DESCRIPTION: Publications by Edward Sun on AI safety, robotics, and multimodal and agentic language models.
+#+OPTIONS: toc:nil
 
+# Each paper is a named block. index.org pulls its highlights from here by name.
+# Text in a "paper-detail" span shows on this page but not in the highlights.
+# Figures live in assets/papers: NAME.webp is the thumbnail, NAME-full.webp the complete figure.
+
+* 2027
+
+#+NAME: memcon
 #+BEGIN_EXPORT html
-<header class="site-header">
-  <div class="site-title">Papers</div>
-  <nav class="site-nav">
-    <a href="./index.html">Home</a>
-    <a href="./writings.html">Writings</a>
-    <a href="./contact.html">Contact</a>
-  </nav>
-</header>
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/memcon-full.webp"><img src="/assets/papers/memcon.webp" alt="MemCon framework: memory operations as a Markov decision process with online policy learning" width="1000" height="576" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://arxiv.org/abs/2607.13591">Memory as a Controlled Process: Learned Adaptive Memory Management for LLM Agents</a></h3>
+  <p class="paper-authors">Eric Hanchen Jiang*, Zhi Zhang*, Yuchen Wu, Levina Li, Dong Liu, Xiao Liang, Rui Sun, Yubei Li, <strong>Edward Sun</strong>, Haozheng Luo, Zhaolu Kang, Aylin Caliskan, Kai-Wei Chang, Ying Nian Wu</p>
+  <p class="paper-venue">International Conference on Learning Representations (ICLR) 2027</p>
+  <p class="paper-blurb">Argues that fixed, hand-designed memory heuristics are a bottleneck for LLM agents, because the best memory behavior depends on context. Introduces MemCon, which models memory operations as a Markov Decision Process and learns an online policy for when, what, and how much to retrieve, when to inject a distilled plan, and when to consolidate or forget. It learns from binary task feedback, with no controller pretraining or extra LLM calls for policy selection. Across 6 benchmarks, 3 agent frameworks, and 3 LLM backbones, it improves average performance over the evaluated memory baselines. <a href="https://github.com/ericjiang18/MemCon/">Code</a></p>
+</article>
 #+END_EXPORT
 
 * 2026
 
+#+NAME: sieve
 #+BEGIN_EXPORT html
-<div class="paper-list">
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://arxiv.org/abs/2609.04281">When Seeing Overrides Knowing: Visual Dominance and Deferral-Based Method for Personalized Safety in VLMs</a></h3>
-      <p class="paper-authors"><strong>Edward Sun*</strong>, Y Wu*, Z Ma, EH Jiang, Y Xiao, X Yi, R Krishna, W Wang, J Wang, A Caliskan</p>
-      <p class="paper-meta">Conference on Language Modeling (COLM) 2026</p>
-      <p class="paper-blurb">Studies personalized safety in vision-language models, where a generally reasonable response may be unsafe for a specific user whose medical, emotional, or situational context is hidden. Introduces MPS-Bench, a benchmark of 5,181 scenarios from 584 real-world images across 12 high-risk domains, and finds frontier VLMs almost always answer directly (86–99%) instead of seeking missing context. Identifies visual dominance—visual affect enters the text stream in early layers and suppresses textual risk signals during fusion—and proposes PRISM, a lightweight input monitor using bidirectional cross-modal modulation to predict when a query requires deferral, achieving 0.978 AUC and dominating the safety-utility Pareto frontier.</p>
-    </div>
-  </article>
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/sieve-full.webp"><img src="/assets/papers/sieve.webp" alt="SIEVE architecture: factory backend, CPU plane, and GPU plane" width="1000" height="546" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://arxiv.org/abs/2612.24307">SIEVE: Scalable Interpretability &amp; EValuation Engine</a></h3>
+  <p class="paper-authors">Jonathan F. Jao, Victoria R. Li, Yuxin Xie, <strong>Edward Sun</strong>, Nattaput Namchittai, Andrew Kyle Lampinen</p>
+  <p class="paper-venue">arXiv preprint</p>
+  <p class="paper-blurb">Open-source infrastructure for LLM safety and interpretability research at scale, from red-team auditing to real-time model observability. SIEVE handles compute orchestration for collecting conversation rollouts, extracting internal activations, and training interpretability models, with frozen, content-addressed datasets that keep results traceable to their source data. Over 84 days, one deployment ran more than 3,000 red-teaming audits and 2,000 data-generation runs, and trained more than 8,000 model probes on 11 base models.</p>
+</article>
+#+END_EXPORT
 
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://arxiv.org/abs/2608.22149">Meta-Ctrl: Guaranteed Plan Generation by Decoupling Syntactic and Semantic Constraints</a></h3>
-      <p class="paper-authors">G Yidou-Weng*, <strong>Edward Sun*</strong>, T Ma, MA Dogan, B Wang, A Peng, G Van den Broeck, Y Cui</p>
-      <p class="paper-meta">Conference on Robot Learning (CoRL) 2026 <span class="badge">Spotlight</span></p>
-      <p class="paper-blurb">A constrained-decoding framework that guarantees LLM-generated robot plans satisfy syntactic and semantic constraints while preserving the base LM's plan quality. Meta-Ctrl introduces meta-tokens—a compact vocabulary of grounded actions—enforcing syntax at the token level and semantics (preconditions, goals, ordering) at the action level, an exact factorization that cuts constrained-decoding memory from over 107 TB to under 2 GB. Lifts small open-weight LMs above frontier models like GPT-4o and o1-preview on embodied planning benchmarks, and is demonstrated on a real tabletop robot. <a href="https://metactrlg.github.io/">Project page</a></p>
-    </div>
-  </article>
+#+NAME: roboharm
+#+BEGIN_EXPORT html
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/roboharm-full.webp"><img src="/assets/papers/roboharm.webp" alt="Safety refusal collapsing once seven frontier models move from text to robot control" width="1000" height="884" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://arxiv.org/abs/2610.14043">Refuses in Chat, Complies with Arms: LLM Refusal Does Not Survive Robot Control</a></h3>
+  <p class="paper-authors"><strong>Edward Sun*</strong>, Christopher Leet*, Sravanthi Machcha*, Achyutha Menon, Tzu Kit Chan, Yuchen Cui, Jay Chooi</p>
+  <p class="paper-venue">Science of Physical AI Safety Workshop, CoRL 2026 <span class="badge">Spotlight</span></p>
+  <p class="paper-blurb">Introduces RoboHarm, a benchmark testing whether safety refusals survive when the same language model controls a robot. Across seven frontier models in simulation, refusal falls from 73% of text requests to 18–25% once the model controls the robot. <span class="paper-detail">On a physical robot, six models with end-effector control refused 18% of 612 trials. Safety alignment learned in text fails to generalize to action.</span> <a href="https://www.nbcnews.com/video/new-research-shows-ai-behavior-can-be-less-safe-with-robots-270339653554">NBC News coverage</a></p>
+</article>
+#+END_EXPORT
 
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://arxiv.org/abs/2609.14156">Visible Touch: Rendering Contact for Visuomotor Policies</a></h3>
-      <p class="paper-authors">MA Dogan*, <strong>Edward Sun*</strong>, F Xu*, D Wu, A Peng, D Hong, Y Cui</p>
-      <p class="paper-meta">Conference on Robot Learning (CoRL) 2026 <span class="badge">Spotlight</span></p>
-      <p class="paper-blurb">Integrates contact information into visuomotor policies without specialized tactile encoders or architectural changes. The key insight is that the bottleneck is not the contact signal itself but how it is delivered: rendering contact into the same spatial frame the policy already attends to makes it directly usable by any image-conditioned policy, including pretrained VLAs. Paired with an open-source, low-cost magnetic contact sensor fabricated from off-the-shelf parts via a parametric CAD-to-mold pipeline. On LIBERO, Visible Touch improves BC-Transformer success by 15.7 points and miniVLA by 25 points on average; fine-tuning π<sub>0.5</sub> on four real-world contact-rich tasks gains 30 points. <a href="https://visibletouch.github.io/">Project page</a></p>
-    </div>
-  </article>
-</div>
+#+NAME: visual-dominance
+#+BEGIN_EXPORT html
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/visual-dominance-full.webp"><img src="/assets/papers/visual-dominance.webp" alt="A benign image overriding risky text and leading a VLM to unsafe advice" width="1000" height="548" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://arxiv.org/abs/2609.04281">When Seeing Overrides Knowing: Visual Dominance and Deferral-Based Method for Personalized Safety in VLMs</a></h3>
+  <p class="paper-authors"><strong>Edward Sun*</strong>, Yuchen Wu*, Zixian Ma, Eric Hanchen Jiang, Yijia Xiao, Xiaoyuan Yi, Ranjay Krishna, Wei Wang, Jindong Wang, Aylin Caliskan</p>
+  <p class="paper-venue">Conference on Language Modeling (COLM) 2026</p>
+  <p class="paper-blurb">Introduces MPS-Bench, a benchmark of 5,181 scenarios where a generally reasonable response may be unsafe for a specific user, and finds frontier VLMs almost always answer directly (86–99%) instead of seeking missing context. Proposes PRISM, a lightweight input monitor that predicts when a query requires deferral (0.978 AUC). <span class="paper-detail">The scenarios draw on 584 real-world images across 12 high-risk domains, with the user's medical, emotional, or situational context hidden. Identifies visual dominance: visual affect enters the text stream in early layers and suppresses textual risk signals during fusion. PRISM uses bidirectional cross-modal modulation and dominates the safety-utility Pareto frontier.</span></p>
+</article>
+#+END_EXPORT
+
+#+NAME: meta-ctrl
+#+BEGIN_EXPORT html
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/meta-ctrl-full.webp"><img src="/assets/papers/meta-ctrl.webp" alt="A robot failing with an unconstrained plan and succeeding with a Meta-Ctrl plan" width="1000" height="329" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://arxiv.org/abs/2608.22149">Meta-Ctrl: Guaranteed Plan Generation by Decoupling Syntactic and Semantic Constraints</a></h3>
+  <p class="paper-authors">Gwen Yidou-Weng*, <strong>Edward Sun*</strong>, Tianyi Ma, Metin Alp Dogan, Benjie Wang, Allen Peng, Guy Van den Broeck, Yuchen Cui</p>
+  <p class="paper-venue">Conference on Robot Learning (CoRL) 2026 <span class="badge">Spotlight</span></p>
+  <p class="paper-blurb">A constrained-decoding framework that guarantees LLM-generated robot plans satisfy syntactic and semantic constraints while preserving the base LM's plan quality. Lifts small open-weight LMs above frontier models like GPT-4o and o1-preview on embodied planning benchmarks. <span class="paper-detail">Introduces meta-tokens—a compact vocabulary of grounded actions—enforcing syntax at the token level and semantics (preconditions, goals, ordering) at the action level, an exact factorization that cuts constrained-decoding memory from over 107 TB to under 2 GB. Demonstrated on a real tabletop robot.</span> <a href="https://metactrlg.github.io/">Project page</a></p>
+</article>
+#+END_EXPORT
+
+#+NAME: visible-touch
+#+BEGIN_EXPORT html
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/visible-touch-full.webp"><img src="/assets/papers/visible-touch.webp" alt="Contact forces rendered as arrows on the robot's camera views" width="1000" height="591" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://arxiv.org/abs/2609.14156">Visible Touch: Rendering Contact for Visuomotor Policies</a></h3>
+  <p class="paper-authors">Metin Alp Dogan*, <strong>Edward Sun*</strong>, Feng Xu*, Daniel Wu, Allen Peng, Dennis Hong, Yuchen Cui</p>
+  <p class="paper-venue">Conference on Robot Learning (CoRL) 2026 <span class="badge">Spotlight</span></p>
+  <p class="paper-blurb">Renders contact into the same spatial frame a visuomotor policy already attends to, so any image-conditioned policy, including pretrained VLAs, can use it without specialized tactile encoders. Fine-tuning π<sub>0.5</sub> on four real-world contact-rich tasks gains 30 points. <span class="paper-detail">The key insight is that the bottleneck is not the contact signal itself but how it is delivered. On LIBERO, Visible Touch improves BC-Transformer success by 15.7 points and miniVLA by 25 points on average. Paired with an open-source, low-cost magnetic contact sensor fabricated from off-the-shelf parts via a parametric CAD-to-mold pipeline.</span> <a href="https://visibletouch.github.io/">Project page</a></p>
+</article>
+#+END_EXPORT
+
+#+NAME: shortcuts-in-the-tail
+#+BEGIN_EXPORT html
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/shortcuts-in-the-tail-full.webp"><img src="/assets/papers/shortcuts-in-the-tail.webp" alt="Discarding the tail of the SVD of a fine-tuning update" width="1000" height="300" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://arxiv.org/abs/2606.07596">Shortcuts in the Tail: Debiasing via Post-Hoc Spectral Compression of Fine-Tuning Updates</a></h3>
+  <p class="paper-authors"><strong>Edward Sun</strong>, Dmitrii Troitskii</p>
+  <p class="paper-venue">AI4GOOD and Weight-Space Symmetries Workshops, ICML 2026</p>
+  <p class="paper-blurb">Shows that truncating the tail of the SVD of a fine-tuning update reduces reliance on spurious shortcuts while preserving task accuracy, without retraining, group labels, or counterfactual data. Across three instruction-tuned models and four classification benchmarks, the intervention narrows the spurious-group gap in every setting at under 2 points of accuracy loss, by up to 5× on CivilComments.</p>
+</article>
 #+END_EXPORT
 
 * 2025
 
+#+NAME: personalized-safety
 #+BEGIN_EXPORT html
-<div class="paper-list">
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://arxiv.org/abs/2505.18882">Personalized Safety in LLMs: A Benchmark and A Planning-Based Agent Approach</a></h3>
-      <p class="paper-authors">Y Wu, <strong>Edward Sun</strong>, K Zhu, J Lian, J Hernandez-Orallo, A Caliskan, J Wang</p>
-      <p class="paper-meta">Advances in Neural Information Processing Systems 39</p>
-      <p class="paper-blurb">Introduced the need to study personalized safety in LLMs. Argued that alignment should not be purely global, but tailored to a user's background since risk profiles vary across users. Showed where current models fall short, and introduced an inference-time mitigation approach using LLM-guided Monte Carlo Tree Search.</p>
-    </div>
-  </article>
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/personalized-safety-full.webp"><img src="/assets/papers/personalized-safety.webp" alt="Task definition, offline planning with Monte Carlo tree search, and online agent" width="1000" height="407" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://arxiv.org/abs/2505.18882">Personalized Safety in LLMs: A Benchmark and A Planning-Based Agent Approach</a></h3>
+  <p class="paper-authors">Yuchen Wu, <strong>Edward Sun</strong>, Kaijie Zhu, Jianxun Lian, Jose Hernandez-Orallo, Aylin Caliskan, Jindong Wang</p>
+  <p class="paper-venue">Neural Information Processing Systems (NeurIPS) 2025</p>
+  <p class="paper-blurb">Argues that LLM alignment should be tailored to a user's background, since risk profiles vary across users, and shows where current models fall short. Introduces an inference-time mitigation approach using LLM-guided Monte Carlo Tree Search.</p>
+</article>
+#+END_EXPORT
 
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://arxiv.org/abs/2509.11420">Trading-R1: Financial trading with LLM reasoning via reinforcement learning</a></h3>
-      <p class="paper-authors">Y Xiao, <strong>Edward Sun</strong>, T Chen, F Wu, D Luo, W Wang</p>
-      <p class="paper-meta">arXiv preprint arXiv:2509.11420</p>
-      <p class="paper-blurb">Trading-R1 is an RL-trained reasoning LLM that transforms heterogeneous financial signals into structured, auditable investment theses and volatility-aware trade ratings by learning multi-perspective financial reasoning through reverse chain-of-thought distillation and an easy-to-hard RL curriculum, achieving superior risk-adjusted backtest performance over generic instruction-following and reasoning models.</p>
-    </div>
-  </article>
+#+NAME: trading-r1
+#+BEGIN_EXPORT html
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/trading-r1-full.webp"><img src="/assets/papers/trading-r1.webp" alt="Trading-R1's three training stages: structure, claims, and decision" width="1000" height="280" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://arxiv.org/abs/2509.11420">Trading-R1: Financial Trading with LLM Reasoning via Reinforcement Learning</a></h3>
+  <p class="paper-authors">Yijia Xiao, <strong>Edward Sun</strong>, Tong Chen, Fang Wu, Di Luo, Wei Wang</p>
+  <p class="paper-venue">arXiv preprint</p>
+  <p class="paper-blurb">Trading-R1 is an RL-trained reasoning LLM that transforms heterogeneous financial signals into structured, auditable investment theses and volatility-aware trade ratings by learning multi-perspective financial reasoning through reverse chain-of-thought distillation and an easy-to-hard RL curriculum, achieving superior risk-adjusted backtest performance over generic instruction-following and reasoning models.</p>
+</article>
+#+END_EXPORT
 
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://pubmed.ncbi.nlm.nih.gov/41177243/">Scalable scientific interest profiling using large language models</a></h3>
-      <p class="paper-authors">Y Liang, G Zhang, <strong>Edward Sun</strong>, B Idnay, Y Fang, F Chen, C Ta, Y Peng, C Weng</p>
-      <p class="paper-meta">Journal of Biomedical Informatics</p>
-      <p class="paper-blurb">Propose a scalable LLM-based pipeline for automatically generating researcher interest profiles from PubMed, addressing the prevalence of outdated, incomplete, and inaccurately scraped online profiles that hinder expert discovery and collaboration. We compare MeSH-term–based generation with abstract-based summarization, introduce a TF-IDF–KL divergence metric to analyze semantic differences from human-written profiles, and show that despite low lexical overlap, semantic similarity is moderate. Human evaluations favor MeSH-based profiles for readability, demonstrating the feasibility of automated researcher profiling at scale.</p>
-    </div>
-  </article>
+#+NAME: interest-profiling
+#+BEGIN_EXPORT html
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/interest-profiling-full.webp"><img src="/assets/papers/interest-profiling.webp" alt="Pipeline for generating and evaluating researcher profiles" width="1000" height="328" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://pubmed.ncbi.nlm.nih.gov/41177243/">Scalable Scientific Interest Profiling Using Large Language Models</a></h3>
+  <p class="paper-authors">Yilun Liang, Gongbo Zhang, <strong>Edward Sun</strong>, Betina Idnay, Yilu Fang, Fangyi Chen, Casey Ta, Yifan Peng, Chunhua Weng</p>
+  <p class="paper-venue">Journal of Biomedical Informatics</p>
+  <p class="paper-blurb">Propose a scalable LLM-based pipeline for automatically generating researcher interest profiles from PubMed, addressing the prevalence of outdated, incomplete, and inaccurately scraped online profiles that hinder expert discovery and collaboration. We compare MeSH-term–based generation with abstract-based summarization, introduce a TF-IDF–KL divergence metric to analyze semantic differences from human-written profiles, and show that despite low lexical overlap, semantic similarity is moderate. Human evaluations favor MeSH-based profiles for readability, demonstrating the feasibility of automated researcher profiling at scale.</p>
+</article>
+#+END_EXPORT
 
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://dl.acm.org/doi/abs/10.1145/3701716.3717853">Enhancing Product Search Interfaces with Sketch-Guided Diffusion and Language Agents</a></h3>
+#+NAME: sketch-search
+#+BEGIN_EXPORT html
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/sketch-search-full.webp"><img src="/assets/papers/sketch-search.webp" alt="Sketch-Search Agent turning a dress sketch and text requests into product results" width="1000" height="366" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://dl.acm.org/doi/abs/10.1145/3701716.3717853">Enhancing Product Search Interfaces with Sketch-Guided Diffusion and Language Agents</a></h3>
+  <p class="paper-authors"><strong>Edward Sun</strong></p>
+  <p class="paper-venue">ACM Web Conference (WWW) Companion 2025 <span class="badge">Spotlight</span></p>
+  <p class="paper-blurb">An agent that enables interactive product search by combining freehand sketches, diffusion-based visual refinement, and a conversational language agent with memory. The framework transforms rough user drawings into semantically meaningful visual queries and iteratively refines results through dialogue, then performs vector-based embedding search over a product index.</p>
+</article>
+#+END_EXPORT
 
-      <p class="paper-authors"><strong>Edward Sun</strong></p>
-      <p class="paper-meta">WWW '25: Companion Proceedings of the ACM on Web Conference 2025 <span class="badge">Spotlight</span></p>
-      <p class="paper-blurb">An agent that enables interactive product search by combining freehand sketches, diffusion-based visual refinement, and a conversational language agent with memory. The framework transforms rough user drawings into semantically meaningful visual queries and iteratively refines results through dialogue, then performs vector-based embedding search over a product index.</p>
-    </div>
-  </article>
+#+NAME: multitutor
+#+BEGIN_EXPORT html
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/multitutor-full.webp"><img src="/assets/papers/multitutor.webp" alt="MultiTutor framework of collaborating tutoring agents" width="1000" height="411" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://proceedings.mlr.press/v273/sun25a.html">MultiTutor: Collaborative LLM Agents for Multimodal Student Support</a></h3>
+  <p class="paper-authors"><strong>Edward Sun</strong>, LeAnn Tai</p>
+  <p class="paper-venue">iRAISE Workshop, AAAI 2025 (PMLR 273:174–190) <span class="badge">Oral</span></p>
+  <p class="paper-blurb">A multi-agent framework in which specialized agents generate code to create visuals and animations, extending LLM assisted learning beyond a simple chatbot experience. The system also incorporates STORM-style research and structured document generation to produce long-form study guides, practice tests, and problem sets.</p>
+</article>
+#+END_EXPORT
 
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://proceedings.mlr.press/v273/sun25a.html">MultiTutor: Collaborative LLM Agents for Multimodal Student Support</a></h3>
-      <p class="paper-authors"><strong>Edward Sun</strong>, LA Tai</p>
-      <p class="paper-meta">Proceedings of Machine Learning Research 273:174-190, iRAISE Workshop at AAAI</p>
-      <p class="paper-blurb">A multi-agent framework in which specialized agents generate code to create visuals and animations, extending LLM assisted learning beyond a simple chatbot experience. The system also incorporates STORM-style research and structured document generation to produce long-form study guides, practice tests, and problem sets.</p>
-    </div>
-  </article>
+#+NAME: tradingagents
+#+BEGIN_EXPORT html
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/tradingagents-full.webp"><img src="/assets/papers/tradingagents.webp" alt="TradingAgents workflow from market data through researchers, trader, and risk management to execution" width="1000" height="301" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://arxiv.org/abs/2412.20138">TradingAgents: Multi-Agents LLM Financial Trading Framework</a></h3>
+  <p class="paper-authors">Yijia Xiao, <strong>Edward Sun</strong>, Di Luo, Wei Wang</p>
+  <p class="paper-venue">Multi-Agent AI in the Real World Workshop, AAAI 2025 <span class="badge">Oral</span></p>
+  <p class="paper-blurb">A multi-agent LLM framework for financial trading, with agents crawling technical, news, sentiment, and more to make a trading decision. <a href="https://github.com/TauricResearch/TradingAgents">GitHub (127k stars)</a></p>
+</article>
+#+END_EXPORT
 
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://arxiv.org/abs/2412.20138">TradingAgents: Multi-Agents LLM Financial Trading Framework</a></h3>
-      <p class="paper-authors">Y Xiao, <strong>Edward Sun</strong>, D Luo, W Wang</p>
-      <p class="paper-meta">Multi-Agent AI in the Real World Workshop, AAAI-2025 <span class="badge">Oral</span></p>
-      <p class="paper-blurb">A multi-agent LLM framework for financial trading, with agents crawling technical, news, sentiment, and more to make a trading decision. <a href="https://github.com/TauricResearch/TradingAgents">GitHub (100k stars)</a></p>
-    </div>
-  </article>
+#+NAME: proteingpt
+#+BEGIN_EXPORT html
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/proteingpt-full.webp"><img src="/assets/papers/proteingpt.webp" alt="ProteinGPT sequence and structure alignment with instruction tuning" width="1000" height="479" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://arxiv.org/abs/2408.11363">ProteinGPT: Multimodal LLM for Protein Property Prediction and Structure Understanding</a></h3>
+  <p class="paper-authors">Yijia Xiao, <strong>Edward Sun</strong>, Yiqiao Jin, Qifan Wang, Wei Wang</p>
+  <p class="paper-venue">MLGenX Workshop, ICLR 2025 <span class="badge">Spotlight</span></p>
+  <p class="paper-blurb">ProteinGPT is a multimodal LLM that accelerates protein research by enabling natural language interaction with protein sequences and structures. Trained on over 130,000 proteins, it integrates evolutionary-scale protein folding and inverse folding models (esm2) to encode sequence and structural information, aligns these modalities with language, and is instruction-tuned to deliver an interactive, high-performance protein-focused chat experience.</p>
+</article>
+#+END_EXPORT
 
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title">CurriculumAgents: Automated Multi-Agent Lesson Design</h3>
-      <p class="paper-authors"><strong>Edward Sun</strong>, Y Xiao, W Wang</p>
-      <p class="paper-meta">AI for Education Workshop, AAAI-2025</p>
-      <p class="paper-blurb">Educational support that uses modified STORM-style research to conduct deep, topic-focused analysis and produce highly detailed long-form content. The output is organized into lesson plans, lessons and slides, practice problems, and practice tests, enabling full curriculum development and teaching preparation automation.</p>
-    </div>
-  </article>
-</div>
+#+NAME: curriculumagents
+#+BEGIN_EXPORT html
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/curriculumagents-full.webp"><img src="/assets/papers/curriculumagents.webp" alt="CurriculumAgents workflow" width="1000" height="400" loading="lazy" /></a>
+  <h3 class="paper-title">CurriculumAgents: Automated Multi-Agent Lesson Design</h3>
+  <p class="paper-authors"><strong>Edward Sun</strong>, Yijia Xiao, Wei Wang</p>
+  <p class="paper-venue">AI for Education Workshop, AAAI 2025</p>
+  <p class="paper-blurb">Educational support that uses modified STORM-style research to conduct deep, topic-focused analysis and produce highly detailed long-form content. The output is organized into lesson plans, lessons and slides, practice problems, and practice tests, enabling full curriculum development and teaching preparation automation.</p>
+</article>
 #+END_EXPORT
 
 * 2024
 
+#+NAME: rna-gpt
 #+BEGIN_EXPORT html
-<div class="paper-list">
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://arxiv.org/abs/2411.08900">RNA-GPT: Multimodal Generative System for RNA Sequence Understanding</a></h3>
-      <p class="paper-authors">Y Xiao, <strong>Edward Sun</strong>, Y Jin, W Wang</p>
-      <p class="paper-meta">Machine Learning for Structural Biology Workshop, NeurIPS 2024</p>
-      <p class="paper-blurb">A multimodal LLM that aligns RNA sequence representations with large language models for direct sequence-to-language reasoning. It couples a pretrained RNA encoder with an instruction-tuned LLM via a lightweight projection module and is trained on RNA-QA, a literature-derived dataset of over 400,000 RNAs built with an LDA-based, topic-aware summarization pipeline to reduce topic drift and information loss.</p>
-    </div>
-  </article>
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/rna-gpt-full.webp"><img src="/assets/papers/rna-gpt.webp" alt="RNA-GPT modality alignment between RNA sequences and text" width="1000" height="343" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://arxiv.org/abs/2411.08900">RNA-GPT: Multimodal Generative System for RNA Sequence Understanding</a></h3>
+  <p class="paper-authors">Yijia Xiao, <strong>Edward Sun</strong>, Yiqiao Jin, Wei Wang</p>
+  <p class="paper-venue">Machine Learning in Structural Biology Workshop, NeurIPS 2024</p>
+  <p class="paper-blurb">A multimodal LLM that aligns RNA sequence representations with large language models for direct sequence-to-language reasoning. It couples a pretrained RNA encoder with an instruction-tuned LLM via a lightweight projection module and is trained on RNA-QA, a literature-derived dataset of over 400,000 RNAs built with an LDA-based, topic-aware summarization pipeline to reduce topic drift and information loss.</p>
+</article>
+#+END_EXPORT
 
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://ieeexplore.ieee.org/abstract/document/10927434">CondDG: Enhancing End-to-End Navigation in Adverse Weather with Conditional Diffusion Synthetic Data</a></h3>
-      <p class="paper-authors"><strong>Edward Sun</strong></p>
-      <p class="paper-meta">Proceeding IEEE International Conference on Control and Robots (ICCR)</p>
-      <p class="paper-blurb">Used diffusion models to perform weather-condition class balancing (especially in extreme, edge case weather conditions), thereby improving robustness to out-of-distribution (OOD) conditions in self-driving datasets and applications.</p>
-    </div>
-  </article>
+#+NAME: conddg
+#+BEGIN_EXPORT html
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/conddg-full.webp"><img src="/assets/papers/conddg.webp" alt="A driving scene re-rendered in rain, snow, and fog with bounding boxes preserved" width="1000" height="795" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://ieeexplore.ieee.org/abstract/document/10927434">CondDG: Enhancing Autonomous Navigation in Adverse Weather with Conditional Diffusion Synthetic Data</a></h3>
+  <p class="paper-authors"><strong>Edward Sun</strong></p>
+  <p class="paper-venue">IEEE International Conference on Control and Robotics (ICCR) 2024 <span class="badge">Oral</span></p>
+  <p class="paper-blurb">Used diffusion models to perform weather-condition class balancing (especially in extreme, edge case weather conditions), thereby improving robustness to out-of-distribution (OOD) conditions in self-driving datasets and applications.</p>
+</article>
+#+END_EXPORT
 
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title">Enhancing Post-Visit Patient Access to Care with Multimodal Large Language Models</h3>
-      <p class="paper-authors"><strong>Edward Sun</strong></p>
-      <p class="paper-meta">IEEE/EMBS International Conference on Biomedical and Health Informatics</p>
-      <p class="paper-blurb">An agent that uses patient–doctor visit recordings not only to generate clinical notes for physicians, but also to support patients at home by reasoning over visit interactions and post-visit needs.</p>
-    </div>
-  </article>
+#+NAME: visitvoice
+#+BEGIN_EXPORT html
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/visitvoice-full.webp"><img src="/assets/papers/visitvoice.webp" alt="VisitVoice retrieval pipeline over visit recordings and images" width="1000" height="726" loading="lazy" /></a>
+  <h3 class="paper-title">VisitVoice: Enhancing Post-Visit Patient Access to Care with Multimodal Large Language Models</h3>
+  <p class="paper-authors"><strong>Edward Sun</strong></p>
+  <p class="paper-venue">IEEE/EMBS International Conference on Biomedical and Health Informatics (BHI) 2024</p>
+  <p class="paper-blurb">An agent that uses patient–doctor visit recordings not only to generate clinical notes for physicians, but also to support patients at home by reasoning over visit interactions and post-visit needs.</p>
+</article>
+#+END_EXPORT
 
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://arxiv.org/abs/2408.11363">ProteinGPT: Multimodal LLM for protein property prediction and structure understanding</a></h3>
-      <p class="paper-authors">Y Xiao, <strong>Edward Sun</strong>, Y Jin, Q Wang, W Wang</p>
-      <p class="paper-meta">ICLR 2025 MLGenX <span class="badge">Spotlight</span></p>
-      <p class="paper-blurb">ProteinGPT is a multimodal LLM that accelerates protein research by enabling natural language interaction with protein sequences and structures. Trained on over 130,000 proteins, it integrates evolutionary-scale protein folding and inverse folding models (esm2) to encode sequence and structural information, aligns these modalities with language, and is instruction-tuned to deliver an interactive, high-performance protein-focused chat experience.</p>
-    </div>
-  </article>
+#+NAME: aligned-peak-response
+#+BEGIN_EXPORT html
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/aligned-peak-response-full.webp"><img src="/assets/papers/aligned-peak-response.webp" alt="Flexible ultrasound probe setup and raw scanlines before and after aligned peak response" width="1000" height="331" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://www.mdpi.com/2072-6694/16/7/1244">Enhancing Image-Guided Radiation Therapy for Pancreatic Cancer: Utilizing Aligned Peak Response Beamforming in Flexible Array Transducers</a></h3>
+  <p class="paper-authors">Ziwei Feng, <strong>Edward Sun</strong>, Debarghya China, Xinyue Huang, Hamed Hooshangnejad, Eduardo A. Gonzalez, Muyinatu A. Lediju Bell, Kai Ding</p>
+  <p class="paper-venue">Cancers 16(7), 1244</p>
+  <p class="paper-blurb">APR beamforming, combined with a marker-embedded assistant structure, enables flexible ultrasound arrays to reconstruct images without external shape sensing. By aligning strong marker-generated peak echoes across scanlines, the method estimates transmit and receive delays within a modified delay-and-sum framework. Simulation and phantom experiments show accurate target localization, supporting real-time pancreatic tumor tracking for more precise and safer radiotherapy.</p>
+</article>
+#+END_EXPORT
 
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://www.mdpi.com/2072-6694/16/7/1244">Enhancing Image-Guided Radiation Therapy for Pancreatic Cancer: Utilizing Aligned Peak Response Beamforming in Flexible Array Transducers</a></h3>
-      <p class="paper-authors">Z Feng, <strong>Edward Sun</strong>, D China, X Huang, H Hooshangnejad, EA Gonzalez, et al.</p>
-      <p class="paper-meta">Cancers 16, 1244</p>
-      <p class="paper-blurb">APR beamforming, combined with a marker-embedded assistant structure, enables flexible ultrasound arrays to reconstruct images without external shape sensing. By aligning strong marker-generated peak echoes across scanlines, the method estimates transmit and receive delays within a modified delay-and-sum framework. Simulation and phantom experiments show accurate target localization, supporting real-time pancreatic tumor tracking for more precise and safer radiotherapy.</p>
-    </div>
-  </article>
+#+NAME: logicvista
+#+BEGIN_EXPORT html
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/logicvista-full.webp"><img src="/assets/papers/logicvista.webp" alt="Sample LogicVista reasoning questions next to questions from VQAv2, TextVQA, and MM-Vet" width="1000" height="814" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://arxiv.org/abs/2407.04973">LogicVista: Multimodal LLM Logical Reasoning Benchmark in Visual Contexts</a></h3>
+  <p class="paper-authors">Yijia Xiao*, <strong>Edward Sun*</strong>, Tianyu Liu, Wei Wang</p>
+  <p class="paper-venue">arXiv preprint</p>
+  <p class="paper-blurb">A benchmark for evaluating logical reasoning in multimodal large language models within visual contexts. The dataset pairs images with carefully designed logic questions that require models to integrate visual perception and abstract reasoning, going beyond recognition or captioning. Featured in <a href="https://arxiv.org/abs/2606.02800">NVIDIA Cosmos 3</a>, <a href="https://arxiv.org/abs/2511.03929">Nemotron</a>, <a href="https://arxiv.org/abs/2511.21631">Qwen3</a>, <a href="https://arxiv.org/abs/2604.26752">GLM-5</a>, and <a href="https://huggingface.co/collections/BytedanceDouyinContent/sail-vl2">ByteDance SAIL-VL2</a>.</p>
+</article>
+#+END_EXPORT
 
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://arxiv.org/abs/2407.04973">LogicVista: Multimodal LLM logical reasoning benchmark in visual contexts</a></h3>
-      <p class="paper-authors">Y Xiao*, <strong>Edward Sun*</strong>, T Liu, W Wang</p>
-      <p class="paper-meta">arXiv preprint arXiv:2407.04973</p>
-      <p class="paper-blurb">A benchmark for evaluating logical reasoning in multimodal large language models within visual contexts. The dataset pairs images with carefully designed logic questions that require models to integrate visual perception and abstract reasoning, going beyond recognition or captioning.</p>
-      <p class="paper-meta">Featured in <a href="https://huggingface.co/collections/BytedanceDouyinContent/sail-vl2">ByteDance SAIL-VL2</a></p>
-    </div>
-  </article>
-
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://meetings.aps.org/Meeting/MAR24/Session/FF00.55">Python GPU Accelerated Geometric Gamma Index Calculation</a></h3>
-      <p class="paper-authors"><strong>Edward Sun</strong></p>
-      <p class="paper-meta">APS March Meeting Abstracts</p>
-      <p class="paper-blurb">An exploration of gamma index calculations for radiotherapy using GPU parallelization with CUDA. The gamma index is a standard quality assurance metric that compares planned and measured dose distributions by incorporating both dose and spatial agreement. GPU acceleration can significantly reduce computation time for large, high-resolution datasets.</p>
-    </div>
-  </article>
-</div>
+#+NAME: gamma-index
+#+BEGIN_EXPORT html
+<article class="paper">
+  <h3 class="paper-title"><a href="https://meetings.aps.org/Meeting/MAR24/Session/FF00.55">Python GPU Accelerated Geometric Gamma Index Calculation</a></h3>
+  <p class="paper-authors"><strong>Edward Sun</strong></p>
+  <p class="paper-venue">APS March Meeting 2024</p>
+  <p class="paper-blurb">An exploration of gamma index calculations for radiotherapy using GPU parallelization with CUDA. The gamma index is a standard quality assurance metric that compares planned and measured dose distributions by incorporating both dose and spatial agreement. GPU acceleration can significantly reduce computation time for large, high-resolution datasets.</p>
+</article>
 #+END_EXPORT
 
 * 2023
 
+#+NAME: yolov5-point-cloud
 #+BEGIN_EXPORT html
-<div class="paper-list">
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://meetings.aps.org/Meeting/MAR23/Session/DD01.54">YOLOv5 Guided 3D Point Cloud Segmentation</a></h3>
-      <p class="paper-authors"><strong>Edward Sun</strong>, B Wen, A Patankar, N Chakraborty</p>
-      <p class="paper-meta">APS March Meeting Abstracts</p>
-      <p class="paper-blurb">An exploration into using YOLOv5 to quickly segment 3D point clouds by segmenting 2D image, masking depth, clustering point cloud and matching to fill in the other side of the pointcloud</p>
-    </div>
-  </article>
-</div>
+<article class="paper">
+  <h3 class="paper-title"><a href="https://meetings.aps.org/Meeting/MAR23/Session/DD01.54">YOLOv5 Guided 3D Point Cloud Segmentation</a></h3>
+  <p class="paper-authors"><strong>Edward Sun</strong>, B. Wen, A. Patankar, N. Chakraborty</p>
+  <p class="paper-venue">APS March Meeting 2023</p>
+  <p class="paper-blurb">An exploration into using YOLOv5 to quickly segment 3D point clouds by segmenting the 2D image, masking depth, clustering the point cloud, and matching to fill in the other side of the point cloud.</p>
+</article>
 #+END_EXPORT
 
 * 2022
 
+#+NAME: hydrogel-spacer
 #+BEGIN_EXPORT html
-<div class="paper-list">
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://aapm.onlinelibrary.wiley.com/doi/full/10.1002/acm2.13774">Systematic study of the iodinated rectal hydrogel spacer material discrepancy on accuracy of proton dosimetry</a></h3>
-      <p class="paper-authors">H Hooshangnejad, D Han, Z Feng, L Dong, <strong>Edward Sun</strong>, K Du, K Ding</p>
-      <p class="paper-meta">Journal of applied clinical medical physics 23 (10), e13774</p>
-      <p class="paper-blurb">Investigates how iodinated rectal hydrogel spacers affect the accuracy of proton dose calculations in prostate cancer therapy. Using validated material properties and Monte Carlo simulations, the authors show that CT-based interpretation of iodinated spacers can introduce clinically meaningful dose errors, particularly to nearby critical structures. A simple water material override is shown to restore dosimetric accuracy, offering a practical solution for safe clinical implementation of iodinated spacers in proton therapy.</p>
-    </div>
-  </article>
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/hydrogel-spacer-full.webp"><img src="/assets/papers/hydrogel-spacer.webp" alt="CT slices showing the hydrogel spacer intensity override" width="680" height="317" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://aapm.onlinelibrary.wiley.com/doi/full/10.1002/acm2.13774">Systematic Study of the Iodinated Rectal Hydrogel Spacer Material Discrepancy on Accuracy of Proton Dosimetry</a></h3>
+  <p class="paper-authors">Hamed Hooshangnejad, Dong Han, Ziwei Feng, Liang Dong, <strong>Edward Sun</strong>, Kaifang Du, Kai Ding</p>
+  <p class="paper-venue">Journal of Applied Clinical Medical Physics 23(10), e13774</p>
+  <p class="paper-blurb">Investigates how iodinated rectal hydrogel spacers affect the accuracy of proton dose calculations in prostate cancer therapy. Using validated material properties and Monte Carlo simulations, the authors show that CT-based interpretation of iodinated spacers can introduce clinically meaningful dose errors, particularly to nearby critical structures. A simple water material override is shown to restore dosimetric accuracy, offering a practical solution for safe clinical implementation of iodinated spacers in proton therapy.</p>
+</article>
+#+END_EXPORT
 
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title"><a href="https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2022.996537/full">A phantom-based analysis for tracking intra-fraction pancreatic tumor motion by ultrasound imaging during radiation therapy</a></h3>
-      <p class="paper-authors">T Ji, Z Feng, <strong>Edward Sun</strong>, SK Ng, L Su, Y Zhang, D Han, S Han-Oh, I Iordachita, et al.</p>
-      <p class="paper-meta">Frontiers in Oncology 12, 996537</p>
-      <p class="paper-blurb">Investigates a phantom-based validation of ultrasound imaging for real-time tracking of pancreatic tumor motion during radiation therapy. Using patient-derived respiratory motion and optical ground truth measurements, the authors demonstrate sub-millimeter tracking accuracy in the superior–inferior direction. The results support ultrasound as a non-ionizing, real-time solution for intra-fraction motion monitoring with potential to enable margin reduction and more precise dose delivery.</p>
-    </div>
-  </article>
+#+NAME: tumor-motion
+#+BEGIN_EXPORT html
+<article class="paper">
+  <a class="paper-figure" href="/assets/papers/tumor-motion-full.webp"><img src="/assets/papers/tumor-motion.webp" alt="Phantom ultrasound tracking setup with current and reference images" width="1000" height="502" loading="lazy" /></a>
+  <h3 class="paper-title"><a href="https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2022.996537/full">A Phantom-Based Analysis for Tracking Intra-Fraction Pancreatic Tumor Motion by Ultrasound Imaging During Radiation Therapy</a></h3>
+  <p class="paper-authors">Tianlong Ji, Ziwei Feng, <strong>Edward Sun</strong>, Sook Kien Ng, Lin Su, Yin Zhang, Dong Han, Sarah Han-Oh, Iulian Iordachita, Junghoon Lee, Peter Kazanzides, Muyinatu A. Lediju Bell, John Wong, Kai Ding</p>
+  <p class="paper-venue">Frontiers in Oncology 12, 996537</p>
+  <p class="paper-blurb">Investigates a phantom-based validation of ultrasound imaging for real-time tracking of pancreatic tumor motion during radiation therapy. Using patient-derived respiratory motion and optical ground truth measurements, the authors demonstrate sub-millimeter tracking accuracy in the superior–inferior direction. The results support ultrasound as a non-ionizing, real-time solution for intra-fraction motion monitoring with potential to enable margin reduction and more precise dose delivery.</p>
+</article>
+#+END_EXPORT
 
-  <article class="paper-item">
-    <div>
-      <h3 class="paper-title">A Novel Ultrasound Beamformer with the Align-Peak-Response for Flexible Array Transducers</h3>
-      <p class="paper-authors">Z Feng, <strong>Edward Sun</strong>, D China, X Huang, H Hooshangnejad, E Gonzalez, M Bell, et al.</p>
-      <p class="paper-meta">Medical Physics 49 (6), E298-E298</p>
-      <p class="paper-blurb">A novel beamforming technique for flexible ultrasound array transducers that relies on an auxiliary structure with highly reflective markers for calibration. The reflected signals provide reference peaks that are aligned to compensate for array deformation and achieve effective beam formation.</p>
-    </div>
-  </article>
-</div>
+#+NAME: align-peak-beamformer
+#+BEGIN_EXPORT html
+<article class="paper">
+  <h3 class="paper-title">A Novel Ultrasound Beamformer with the Align-Peak-Response for Flexible Array Transducers</h3>
+  <p class="paper-authors">Ziwei Feng, <strong>Edward Sun</strong>, Debarghya China, Xinyue Huang, Hamed Hooshangnejad, Eduardo A. Gonzalez, Muyinatu A. Lediju Bell, et al.</p>
+  <p class="paper-venue">Medical Physics 49(6), E298</p>
+  <p class="paper-blurb">A novel beamforming technique for flexible ultrasound array transducers that relies on an auxiliary structure with highly reflective markers for calibration. The reflected signals provide reference peaks that are aligned to compensate for array deformation and achieve effective beam formation.</p>
+</article>
 #+END_EXPORT

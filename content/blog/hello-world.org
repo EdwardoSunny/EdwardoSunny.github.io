@@ -1,24 +1,11 @@
-#+OPTIONS: toc:nil title:nil
-#+TITLE: Edward Sun
+#+TITLE: First Note
+#+OPTIONS: toc:nil
 
-#+BEGIN_EXPORT html
-<header class="site-header">
-  <div class="site-title">Writings</div>
-  <nav class="site-nav">
-    <a href="../index.html">Home</a>
-    <a href="../writings.html">Writings</a>
-    <a href="../papers.html">Papers</a>
-    <a href="../contact.html">Contact</a>
-  </nav>
-</header>
-#+END_EXPORT
+This is a simple blog post
 
-* First Note
-This is a simple blog post 
-
-** A simple idea
+* A simple idea
 - One point
 - Another point
 
-** A short paragraph
+* A short paragraph
 Some thoughts go here. Add links like [[https://example.com][this]] when needed.
